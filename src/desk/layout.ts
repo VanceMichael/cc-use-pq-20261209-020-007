@@ -95,7 +95,7 @@ export function orderedTotals(budget: Work['inkBudget']): Record<string, number>
   return totals;
 }
 
-export function transformed(x: number, y: number, plate: PlateHeader, turn: Layer): [number, number] {
+export function transformed(x: number, y: number, plate: Pick<PlateHeader, 'width' | 'height'>, turn: Layer): [number, number] {
   const { rotate, x: dx, y: dy } = turn;
   switch (rotate) {
     case 0: return [dx + x, dy + y];
@@ -105,7 +105,7 @@ export function transformed(x: number, y: number, plate: PlateHeader, turn: Laye
   }
 }
 
-export function placed(plate: PlateHeader, layer: Layer): Box {
+export function placed(plate: Pick<PlateHeader, 'width' | 'height'>, layer: Layer): Box {
   const quarter = layer.rotate === 90 || layer.rotate === 270;
   return {
     x: layer.x, y: layer.y,
